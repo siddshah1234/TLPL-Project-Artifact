@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugged In: recommendation tests</title>
+<link rel="icon" href="data:,">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5;background:#faf7f2;color:#1f2933;margin:0;padding:24px;max-width:900px;margin:0 auto}
+h1{margin:0 0 4px}
+p{margin:0 0 16px;color:#4b5563}
+#summary{font-size:1.2rem;font-weight:700;padding:12px 16px;border-radius:12px;margin-bottom:16px}
+.allpass{background:#e5f4eb;color:#14532d}.somefail{background:#fdecea;color:#7f1d1d}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #e4ddd1;padding:8px 10px;text-align:left;vertical-align:top;font-size:.95rem}
+th{background:#f3eee4}
+.pass{color:#14532d;font-weight:700}.fail{color:#b42318;font-weight:700}
+code{font-size:.9em}
+</style>
+</head>
+<body>
+<h1>Plugged In: recommendation tests</h1>
+<p>Runs the <code>recommend()</code> function copied from index.html. If you change the logic in one file, copy it to the other. Nothing is stored or sent.</p>
+<div id="summary" role="status"></div>
+<table>
+<thead><tr><th>Result</th><th>Case</th><th>Answers</th><th>Expected</th><th>Got</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<script>
+'use strict';
+// BEGIN recommend (keep identical in index.html and tests.html)
+/*
+  recommend(answers) -> array of support ids, most urgent first.
+  Pure function: no side effects, no storage.
+  Order = priority. Basic ACCESS needs come first (a computer, then internet
+  at home, then ways to work offline, then a backup connection), and the AI
+  lesson comes last, so AI instruction never pushes a basic need down the list.
+  Every support that applies is included.
+  answers: { computer: 'yes'|'phone'|'no', internet: 'reliable'|'sometimes'|'none',
+             aiTaught: 'yes'|'little'|'never', aiCheck: 'yes'|'no',
+             library: 'walk'|'bus'|'ride'|'cant' }
+*/
+function recommend(answers) {
+  var a = answers || {};
+  var out = [];
+  // 1. Device loan: no computer at home, or only a phone.
+  if (a.computer === 'no' || a.computer === 'phone') out.push('device');
+  // 2. Mobile hotspot: no internet at home.
+  if (a.internet === 'none') out.push('hotspot');
+  // 3. Offline pack: unreliable or no internet AND the library is hard to reach.
+  if ((a.internet === 'none' || a.internet === 'sometimes') &&
+      (a.library === 'cant' || a.library === 'bus')) out.push('offline');
+  // 4. Hotspot on standby: internet only sometimes works.
+  if (a.internet === 'sometimes') out.push('standby');
+  // 5. AI lesson: little or no AI instruction, or never taught to check AI.
+  if (a.aiTaught === 'little' || a.aiTaught === 'never' || a.aiCheck === 'no') out.push('ai');
+  return out;
+}
+// END recommend
+
+var CASES = [
+  { name: 'Maya (persona)',
+    a: { computer: 'phone', internet: 'reliable', aiTaught: 'little', aiCheck: 'no', library: 'bus' },
+    expect: ['device', 'ai'] },
+  { name: 'Jordan (persona)',
+    a: { computer: 'yes', internet: 'none', aiTaught: 'never', aiCheck: 'no', library: 'cant' },
+    expect: ['hotspot', 'offline', 'ai'] },
+  { name: 'Luis (persona)',
+    a: { computer: 'yes', internet: 'reliable', aiTaught: 'never', aiCheck: 'no', library: 'ride' },
+    expect: ['ai'] },
+  { name: 'All "best" answers (app shows "Looks like you\'re set!" + AI lesson)',
+    a: { computer: 'yes', internet: 'reliable', aiTaught: 'yes', aiCheck: 'yes', library: 'walk' },
+    expect: [] },
+  { name: 'All "worst" answers',
+    a: { computer: 'no', internet: 'none', aiTaught: 'never', aiCheck: 'no', library: 'cant' },
+    expect: ['device', 'hotspot', 'offline', 'ai'] },
+  { name: 'Spotty Wi-Fi, takes the bus (offline pack + standby)',
+    a: { computer: 'yes', internet: 'sometimes', aiTaught: 'yes', aiCheck: 'yes', library: 'bus' },
+    expect: ['offline', 'standby'] },
+  { name: 'Spotty Wi-Fi, can walk to library (standby only)',
+    a: { computer: 'yes', internet: 'sometimes', aiTaught: 'yes', aiCheck: 'yes', library: 'walk' },
+    expect: ['standby'] },
+  { name: 'No internet but can walk to library (no offline pack)',
+    a: { computer: 'yes', internet: 'none', aiTaught: 'yes', aiCheck: 'yes', library: 'walk' },
+    expect: ['hotspot'] },
+  { name: 'Taught AI, but never taught to check it',
+    a: { computer: 'yes', internet: 'reliable', aiTaught: 'yes', aiCheck: 'no', library: 'walk' },
+    expect: ['ai'] },
+  { name: 'Only a phone, spotty Wi-Fi, can\'t reach library, "A little" AI',
+    a: { computer: 'phone', internet: 'sometimes', aiTaught: 'little', aiCheck: 'yes', library: 'cant' },
+    expect: ['device', 'offline', 'standby', 'ai'] },
+  { name: 'Order check: AI lesson is always last',
+    a: { computer: 'no', internet: 'sometimes', aiTaught: 'never', aiCheck: 'no', library: 'ride' },
+    expect: ['device', 'standby', 'ai'] }
+];
+
+var pass = 0, rows = '';
+CASES.forEach(function (c) {
+  var got = recommend(c.a);
+  var ok = got.join(',') === c.expect.join(',');
+  if (ok) pass++;
+  rows += '<tr><td class="' + (ok ? 'pass">PASS' : 'fail">FAIL') + '</td><td>' + c.name + '</td><td><code>' +
+    JSON.stringify(c.a).replace(/,/g, ', ') + '</code></td><td>' + (c.expect.join(', ') || '(none)') +
+    '</td><td>' + (got.join(', ') || '(none)') + '</td></tr>';
+});
+document.getElementById('rows').innerHTML = rows;
+var sum = document.getElementById('summary');
+sum.textContent = pass + ' of ' + CASES.length + ' tests passed' + (pass === CASES.length ? '.' : '. Check the red rows.');
+sum.className = pass === CASES.length ? 'allpass' : 'somefail';
+</script>
+</body>
+</html>
