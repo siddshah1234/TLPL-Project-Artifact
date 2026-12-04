@@ -148,6 +148,7 @@ main:focus{outline:none}
 .success-msg{background:var(--ok-soft);border:1px solid #bfe3cc;color:#14532d;border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .rules li{display:flex;gap:12px;align-items:flex-start}
 .rules .ic{color:var(--ok);margin-top:2px}
+.rules .ic.info{color:var(--accent-dark)}
 
 /* ---------- AI check ---------- */
 .ai-q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
@@ -321,9 +322,9 @@ main:focus{outline:none}
           <h1 tabindex="-1">Choose a student</h1>
           <p class="sub">Step into a student's shoes. Pick one to see the support they would get.</p>
           <ul class="personas">
-            <li><button type="button" class="persona" data-persona="maya"><span class="avatar av-maya" aria-hidden="true">M</span><span><b>Maya</b><span class="d">Has a phone but no laptop. Wi-Fi at home works.</span></span></button></li>
-            <li><button type="button" class="persona" data-persona="jordan"><span class="avatar av-jordan" aria-hidden="true">J</span><span><b>Jordan</b><span class="d">Has a school Chromebook. No internet at home, and lives far from the library.</span></span></button></li>
-            <li><button type="button" class="persona" data-persona="luis"><span class="avatar av-luis" aria-hidden="true">L</span><span><b>Luis</b><span class="d">Has a laptop and internet, but no one has taught him how to use AI, so he copies AI answers.</span></span></button></li>
+            <li><button type="button" class="persona" data-persona="maya"><span class="avatar av-maya" aria-hidden="true">M</span><span><b>Maya</b><span class="d">7th grader. Has a phone but no laptop. Wi-Fi at home works.</span></span></button></li>
+            <li><button type="button" class="persona" data-persona="jordan"><span class="avatar av-jordan" aria-hidden="true">J</span><span><b>Jordan</b><span class="d">10th grader. Has a school Chromebook. No internet at home, and lives far from the library.</span></span></button></li>
+            <li><button type="button" class="persona" data-persona="luis"><span class="avatar av-luis" aria-hidden="true">L</span><span><b>Luis</b><span class="d">11th grader. Has a laptop and internet, but no one has taught him how to use AI, so he copies AI answers.</span></span></button></li>
           </ul>
           <button type="button" class="link-btn" data-persona="self">Or answer as yourself</button>
         </section>
@@ -418,10 +419,10 @@ main:focus{outline:none}
           <ul class="list rules">
             <li class="card"><span class="ic" data-icon="check"></span><p>Normal wear and tear is never charged.</p></li>
             <li class="card"><span class="ic" data-icon="check"></span><p>If something breaks or goes missing, tell your contact. You won't be charged without a conversation first.</p></li>
-            <li class="card"><span class="ic" data-icon="check"></span><p>Equipment is yours to use for school, and the school does not track what you do on it.</p></li>
+            <li class="card"><span class="ic info" data-icon="info"></span><p>School devices and hotspots are often filtered or monitored. Your school should tell you up front what is checked and what isn't.</p></li>
           </ul>
           <details class="why"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Why we built it this way</summary>
-            <p>4 of the 9 students in our survey worried about paying for damaged equipment, so we explain the rules up front.</p></details>
+            <p>4 of the 9 students in our survey worried about paying for damaged equipment, and students deserve to know if a borrowed device is monitored, so we explain the rules up front. (O'Neil)</p></details>
           <div class="actions"><button type="button" class="btn primary" data-next>Next</button></div>
         </section>
 
@@ -573,6 +574,14 @@ main:focus{outline:none}
             </ul>
             <h3>What it can't do</h3>
             <p>Plugged In doesn't supply equipment or fix school funding. Schools and community partners still have to provide the hotspots and devices. The app also needs a device to run, so it's meant for school computers and libraries.</p>
+            <h3>Who this might leave out</h3>
+            <ul>
+              <li>Students with disabilities may need supports this prototype doesn't ask about yet, like screen readers or assistive devices.</li>
+              <li>English learners and their families may need information in their home language.</li>
+              <li>Students with no device at all, even at school, can't use an app, so they still need a person to reach them first.</li>
+              <li>Some schools don't have enough counselors to follow up with every student who shares their plan.</li>
+              <li>Our survey only reached 9 college students, so students who never made it to college aren't represented.</li>
+            </ul>
             <h3>What changed after field testing</h3>
             <ul>
               <li><b>Counselor sharing.</b> A partner team asked who follows up if nothing is saved. Students can now choose to share their plan with a counselor. Private is still the default.</li>
@@ -639,6 +648,7 @@ var ICONS = {
   search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
   chat:'<path d="M4 5h16v11H9l-5 4z"/>',
   check:'<path d="M5 12l5 5 9-10"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 function icon(name, size) {
@@ -677,8 +687,8 @@ var AI_STEPS = [
 var SITUATIONS = [
   { text: 'Brainstorming topic ideas for a project', good: true,
     why: 'Use the ideas as a starting point, then choose and develop them yourself.' },
-  { text: 'Writing your college essay for you', good: false,
-    why: "Admissions wants YOUR voice and story. An AI essay sounds like everyone else's." },
+  { text: 'Writing your personal essay for a class or application', good: false,
+    why: "Your teacher or the school wants YOUR voice and story. An AI essay sounds like everyone else's." },
   { text: "Explaining a concept you're stuck on", good: true,
     why: 'Helpful, but double-check it against your notes or textbook, since AI can be confidently wrong.' },
   { text: 'Doing your math homework so you can turn it in', good: false,
