@@ -97,8 +97,11 @@ main:focus{outline:none}
 .welcome-art{display:block;width:100%;max-width:280px;height:auto;margin:0 auto 8px}
 .welcome h1{font-size:2.3rem;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px}
 .welcome .lead{font-size:1.2rem}
-.welcome .small{color:var(--muted);margin-bottom:32px}
-.privacy-btn{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:16px;padding:8px 16px;border:0;border-radius:12px;background:none;color:var(--accent-dark);font-weight:700;font-size:.95rem;line-height:1;cursor:pointer}
+.welcome .small{color:var(--muted);margin-bottom:6px}
+.welcome .small.where{margin-bottom:28px}
+.welcome-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:16px}
+.privacy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:16px;padding:8px 16px;border:0;border-radius:12px;background:none;color:var(--accent-dark);font-weight:700;font-size:.95rem;line-height:1;cursor:pointer}
+.welcome-links .privacy-btn{margin-top:0}
 .privacy-btn:hover{background:var(--accent-soft)}
 .privacy-btn svg{display:block}
 .priv-list{list-style:none;margin:8px 0 0;padding:0}
@@ -163,6 +166,27 @@ main:focus{outline:none}
 .choice .mark{margin-left:auto;font-size:.8rem;font-weight:700;white-space:nowrap}
 .choice.found .mark{color:var(--err)}
 .choice.right .mark{color:var(--ok)}
+/* Round 1: multi-select sentence cards */
+.choice.multi{align-items:flex-start}
+.choice .ltr{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #8a948f;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--muted);margin-top:-1px}
+.choice .body{display:block;flex:1}
+.choice .body>span{display:block}
+.choice.multi .mark{margin:0 0 2px;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+.choice.multi .mark:empty{display:none}
+.choice .note{margin-top:8px;font-size:.9rem;font-weight:600;line-height:1.4;color:var(--muted)}
+.choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.choice[aria-pressed="true"] .ltr{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice[aria-disabled="true"]{cursor:default}
+.choice.caught{border-color:var(--ok);background:var(--ok-soft)}
+.choice.caught .mark,.choice.caught .note{color:#14532d}
+.choice.missed{border-color:var(--err);background:var(--err-soft)}
+.choice.missed .mark,.choice.missed .note{color:#7f1d1d}
+.choice.missed .ltr{border-color:var(--err);color:#7f1d1d}
+.choice.overpick{border-color:#c2410c;background:#fff7ed}
+.choice.overpick .mark,.choice.overpick .note{color:#7c2d12}
+.choice.overpick .ltr{background:#c2410c;border-color:#c2410c}
+.choice.caught .ltr{background:var(--ok);border-color:var(--ok)}
+#ai1Check,#ai1Retry{margin-top:14px}
 .fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-weight:500}
 .fb:empty{display:none}
 .fb.ok{background:var(--ok-soft);color:#14532d;border:1px solid #bfe3cc}
@@ -176,8 +200,7 @@ main:focus{outline:none}
 .resp{position:relative;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px}
 .resp+.resp{margin-top:14px}
 .resp-h{font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.resp p+p,.resp ul,.resp ul+*{margin-top:8px}
-.resp ul{padding-left:1.2em;margin-bottom:0}
+.resp p+p{margin-top:8px}
 .resp .btn{margin-top:12px;min-height:48px;font-size:1rem}
 .resp.tried{background:#f4f2ee}
 .resp.is-human{border-color:var(--ok)}
@@ -186,7 +209,7 @@ main:focus{outline:none}
 .resp.is-ai .resp-h{color:#9a3412}
 .resp mark{background:none;color:inherit}
 .resp.revealed mark{background:#fde68a;border-radius:3px;padding:0 2px}
-.resp.revealed ul{outline:2px dashed #d97706;outline-offset:4px;border-radius:4px}
+.resp.revealed .lesson{text-decoration:underline dashed #b45309;text-decoration-thickness:2px;text-underline-offset:4px}
 .tell{display:none}
 .resp.revealed .tell{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:.85rem;font-weight:700;line-height:1.35;color:#7c2d12;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:4px 8px}
 .tell::before{content:"";flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:#c2410c}
@@ -226,6 +249,14 @@ main:focus{outline:none}
 .save h2{margin-bottom:4px}
 .save .btn{margin-top:12px}
 .save .tip{font-size:.9rem;color:var(--muted);margin-top:10px}
+.compare{margin-top:24px;padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+.compare>p{color:var(--muted);margin:2px 0 12px}
+.cmp-list{list-style:none;margin:0;padding:0}
+.cmp-list li{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:12px;border:2px solid transparent}
+.cmp-list li+li{margin-top:6px}
+.cmp-list .avatar{width:32px;height:32px;font-size:.9rem}
+.cmp-list li.current{border-color:var(--pa);background:#f6f4f0}
+.cmp-list .now{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--pa);border-radius:999px;padding:1px 8px;vertical-align:2px}
 
 /* ---------- "Why we built it this way" notes ---------- */
 .why{margin-top:20px;background:var(--note);border-radius:12px;border:1px solid #e6dfd2}
@@ -241,10 +272,11 @@ main:focus{outline:none}
 .panel{background:var(--bg);width:100%;max-height:88%;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 20px;border-bottom:1px solid var(--line)}
-.panel-body{overflow-y:auto;padding:8px 20px 24px}
+.panel-body{position:relative;overflow-y:auto;padding:8px 20px 24px}
 .panel-body h3{font-size:1rem;margin:18px 0 6px;color:var(--accent-dark)}
 .panel-body p,.panel-body li{font-size:.95rem}
-.panel-body ul{margin:0;padding-left:1.2em}
+.panel-body ul{margin:8px 0 0;padding-left:1.2em}
+.panel-body p+p,.panel-body ul+p{margin-top:8px}
 .panel-body li+li{margin-top:4px}
 .idle-box{background:var(--card);border-radius:20px;padding:24px;text-align:center;width:100%;max-width:320px}
 .idle-box h2{font-size:1.4rem;margin-bottom:8px}
@@ -312,8 +344,12 @@ main:focus{outline:none}
             <h1 tabindex="-1"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f6e6e"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v5M20 6v5M9 11h14v4a7 7 0 0 1-14 0zM16 22v4"/></g></svg>Plugged In</h1>
             <p class="lead">Find the technology support you need for school.</p>
             <p class="small">For students at Maryland public middle and high schools.</p>
+            <p class="small where">Use it on a school computer, in the library, or on your phone.</p>
             <button type="button" class="btn primary" data-go="choose">Get Started</button>
-            <button type="button" class="privacy-btn" id="privacyBtn" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Privacy</button>
+            <div class="welcome-links">
+              <button type="button" class="privacy-btn" id="privacyBtn" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Privacy</button>
+              <button type="button" class="privacy-btn" id="howBtn" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>How we built this</button>
+            </div>
           </div>
         </section>
 
@@ -426,24 +462,30 @@ main:focus{outline:none}
           <div class="actions"><button type="button" class="btn primary" data-next>Next</button></div>
         </section>
 
-        <!-- 8. AI CHECK, ROUND 1 -->
-        <section class="screen" id="s-ai1" data-title="AI Check, Round 1 of 3: Spot the mistake" hidden>
+        <!-- 8. AI CHECK, ROUND 1: SPOT THE AI HABITS -->
+        <section class="screen" id="s-ai1" data-title="AI Check, Round 1 of 3: Spot the AI habits" hidden>
           <p class="kicker">AI Check, Round 1 of 3</p>
-          <h1 tabindex="-1">Spot the mistake</h1>
-          <div class="ai-q"><p>A student asked an AI: "Who wrote the Declaration of Independence?"</p></div>
-          <p class="prompt" id="ai1Prompt">Tap the sentence that's wrong.</p>
+          <h1 tabindex="-1">Spot the AI habits</h1>
+          <div class="ai-q"><p>A student asked an AI: "Does using my phone before bed hurt my sleep? I need a source for my health class."</p></div>
+          <p class="prompt" id="ai1Prompt">This answer sounds helpful. Tap every sentence you should NOT trust or use without checking, then tap Check my answer.</p>
           <div class="ai-label" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>AI answer</div>
+          <!-- NOTE: the Hartwell and Okafor (2021) citation in sentence B is invented on purpose.
+               There is no such study or journal. It shows how AI can make up real-looking sources. -->
           <div role="group" aria-labelledby="ai1Prompt">
-            <button type="button" class="choice" data-ai1="a"><span>The Declaration was written mainly by Thomas Jefferson.</span><span class="mark"></span></button>
-            <button type="button" class="choice" data-ai1="b"><span>It was adopted on July 4, 1776.</span><span class="mark"></span></button>
-            <button type="button" class="choice" data-ai1="c"><span>It was signed by George Washington and Benjamin Franklin.</span><span class="mark"></span></button>
+            <button type="button" class="choice multi" data-ai1="a" aria-pressed="false"><span class="ltr" aria-hidden="true">A</span><span class="body"><span class="mark"></span><span class="txt">Research has linked late-night screen use to later bedtimes and less sleep in teenagers.</span><span class="note" hidden></span></span></button>
+            <button type="button" class="choice multi" data-ai1="b" aria-pressed="false"><span class="ltr" aria-hidden="true">B</span><span class="body"><span class="mark"></span><span class="txt">A 2021 study confirms this: Hartwell, J., &amp; Okafor, D. (2021). Nighttime phone use and sleep loss in teens. <i>Journal of Adolescent Sleep Research</i>, 12(3), 145-160.</span><span class="note" hidden></span></span></button>
+            <button type="button" class="choice multi" data-ai1="c" aria-pressed="false"><span class="ltr" aria-hidden="true">C</span><span class="body"><span class="mark"></span><span class="txt">Exactly 73.4% of teens who use their phones after 10 p.m. get less than six hours of sleep.</span><span class="note" hidden></span></span></button>
+            <button type="button" class="choice multi" data-ai1="d" aria-pressed="false"><span class="ltr" aria-hidden="true">D</span><span class="body"><span class="mark"></span><span class="txt">Many experts suggest putting screens away 30 to 60 minutes before bed.</span><span class="note" hidden></span></span></button>
+            <button type="button" class="choice multi" data-ai1="e" aria-pressed="false"><span class="ltr" aria-hidden="true">E</span><span class="body"><span class="mark"></span><span class="txt">This means using your phone at night will definitely lower your grades.</span><span class="note" hidden></span></span></button>
           </div>
+          <button type="button" class="btn primary" id="ai1Check" disabled>Check my answer</button>
           <p class="fb" id="ai1Fb" role="status"></p>
+          <button type="button" class="btn" id="ai1Retry" hidden>Try again</button>
           <details class="why"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Why we built it this way</summary>
-            <p>Based on Bergstrom and West: AI writes in a confident tone whether it's right or not.</p></details>
+            <p>Based on Bergstrom and West: AI writes in a confident tone whether it is right or not, and it can make up sources that look real.</p></details>
           <div class="actions">
             <button type="button" class="btn primary" id="ai1Next" data-next disabled aria-describedby="ai1Hint">Next</button>
-            <p class="hint" id="ai1Hint">Find the wrong sentence to continue.</p>
+            <p class="hint" id="ai1Hint">Find every sentence you shouldn't trust to continue.</p>
           </div>
         </section>
 
@@ -454,22 +496,16 @@ main:focus{outline:none}
           <div class="ai-q"><p>A teacher asked students: "Describe a challenge you faced this year and what you learned." One of these was written by AI. Which one?</p></div>
           <article class="resp" id="respA" aria-labelledby="respAh">
             <p class="resp-h" id="respAh">Response A</p>
-            <p>Honestly the hardest thing was my job at the grocery store. I worked like 20 hours a week and kept falling asleep in first period. I learned I had to tell my manager no sometimes, which was scary but it worked.</p>
+            <p>The hardest thing this year was balancing my job at the grocery store with school. I was working about 20 hours a week and kept falling asleep in first period. I finally told my manager I could not close on school nights, which was scary, but my grades went back up.</p>
             <button type="button" class="btn" data-ai2="a" aria-label="AI wrote Response A">AI wrote this one</button>
           </article>
           <article class="resp" id="respB" aria-labelledby="respBh">
             <p class="resp-h" id="respBh">Response B</p>
-            <span class="tell">Could have been written by anyone.</span>
-            <p>Navigating challenges is an essential part of personal growth. This year, <mark>I faced a significant challenge</mark> that tested my <mark>resilience</mark> and determination. Through this experience, I learned three key lessons:</p>
+            <span class="tell">Sounds polished but says nothing specific.</span>
+            <p>This year, <mark>I faced a significant challenge</mark> that tested my <mark>resilience</mark> and determination. At first, I struggled to balance my responsibilities, but I learned the importance of time management and asking for support when I needed it. <span class="lesson">Ultimately, this experience taught me that <mark>growth</mark> often comes from discomfort, and it has shaped me into a more <mark>well-rounded</mark> individual.</span></p>
             <span class="tell">Never names the actual challenge</span>
-            <ul>
-              <li><strong>Perseverance</strong> is crucial for overcoming obstacles.</li>
-              <li><strong>Time management</strong> plays a vital role in achieving success.</li>
-              <li><strong>Seeking support</strong> fosters meaningful connections.</li>
-            </ul>
-            <span class="tell">Neat bullet list with bold words, unusual in a personal answer</span>
-            <p>Ultimately, this <mark>journey</mark> has shaped me into a more <mark>well-rounded</mark> individual.</p>
-            <span class="tell">Big general words (resilience, journey, well-rounded)</span>
+            <span class="tell">Big general words (resilience, growth, well-rounded)</span>
+            <span class="tell">Neat lesson at the end that could fit anyone's story</span>
             <button type="button" class="btn" data-ai2="b" aria-label="AI wrote Response B">AI wrote this one</button>
           </article>
           <p class="fb" id="ai2Fb" role="status"></p>
@@ -539,9 +575,14 @@ main:focus{outline:none}
             <details class="why"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Why we built it this way</summary>
               <p>Because Plugged In doesn't store your data, you're the one who keeps your plan. Your information stays with you. (O'Neil)</p></details>
           </section>
+          <section class="compare" aria-labelledby="cmpTitle">
+            <h2 id="cmpTitle">Same questions, different plans</h2>
+            <p>Each student's answers change what comes first.</p>
+            <ul class="cmp-list" id="compareList"></ul>
+          </section>
           <div class="actions">
-            <button type="button" class="btn primary" id="startOver">Start Over</button>
-            <button type="button" class="btn" id="tryOther">Try a different student</button>
+            <button type="button" class="btn primary" id="tryOther">Try another student</button>
+            <button type="button" class="btn" id="startOver">Start Over</button>
           </div>
           <p class="screen-foot">*Example contact for this prototype. A real school would add its own.</p>
         </section>
@@ -555,41 +596,43 @@ main:focus{outline:none}
             <button type="button" class="icon-btn" id="aboutClose">Close</button>
           </div>
           <div class="panel-body" tabindex="0" aria-label="About this project">
-            <h3>Who it's for</h3>
-            <p>Students at under-resourced public middle and high schools in Maryland who lack a reliable device, reliable home internet, or instruction on how to use and check AI.</p>
-            <h3>Why</h3>
-            <p>28% of school-age children did not use the internet at home or at school (Pierce and Cleary, 2024).</p>
-            <p style="margin-top:8px">We surveyed 9 college students about their high school experience. These are early findings from a small sample, not proof:</p>
-            <ul style="margin-top:6px">
-              <li>5 of 9 said more instruction on using AI would have helped most.</li>
-              <li>Only 2 of 9 were ever taught how to spot incorrect AI information.</li>
+            <h3>Who it is for</h3>
+            <p>Plugged In is designed for students at under-resourced public middle and high schools in Maryland who do not have a reliable device, dependable internet at home, or any instruction on how to use and question AI. These students are often given the same online assignments as everyone else, even though they have far fewer resources once they leave school.</p>
+            <h3>Where students use it</h3>
+            <p>Since a student without a device at home cannot use an app at home, Plugged In is meant to be used on school computers, in the library, or on a phone, so that students can figure out what they need before they head home for the day.</p>
+            <h3>Why we built it</h3>
+            <p>According to a 2024 study by Pierce and Cleary, 28 percent of the more than 23,000 school-age children they studied did not use the internet at home or at school. To learn what students actually needed, we also surveyed 9 college students about their technology experiences in high school, and they told us the following:</p>
+            <ul>
+              <li>5 of 9 said more instruction on using AI would have helped them the most.</li>
+              <li>Only 2 of 9 had been taught how to spot incorrect AI information.</li>
               <li>5 of 9 had privacy concerns about support programs.</li>
-              <li>4 of 9 worried about paying if borrowed equipment was damaged or lost.</li>
+              <li>4 of 9 worried about having to pay if borrowed equipment was damaged or lost.</li>
             </ul>
-            <h3>Design choices</h3>
+            <p>Because our sample is small and everyone we surveyed made it to college, we treat these results as early findings that guided our design rather than proof of what every student needs.</p>
+            <h3>How the research shaped our design</h3>
+            <p>We decided not to save any student answers by default, and sharing a plan with a counselor is always the student's choice, because Cathy O'Neil shows in <i>Weapons of Math Destruction</i> that collecting data often harms the people with the least power. At the same time, every plan ends with a real person the student can contact, since bell hooks argues in <i>Teaching to Transgress</i> that learning depends on human relationships, and we wanted technology to connect students to people instead of replacing them.</p>
+            <p>The AI Check also asks students to question what AI tells them instead of simply accepting it, which reflects Paulo Freire's idea of problem-posing education in <i>Pedagogy of the Oppressed</i>. It focuses on habits like made-up sources and overconfident claims because, as Carl Bergstrom and Jevin West explain, AI can sound completely sure of itself even when it is wrong.</p>
+            <h3>What it cannot do</h3>
+            <p>Plugged In does not supply equipment or fix school funding, so schools and community partners would still need to provide the devices, hotspots, and staff time that students are directed to. In addition, because privacy comes first, schools cannot automatically track which students still need help unless a student chooses to share their plan.</p>
+            <h3>Who it might leave out</h3>
+            <p>Our design does not yet fully address:</p>
             <ul>
-              <li><b>Privacy by default.</b> Nothing is saved, and sharing with a counselor is a choice. Data collection can harm vulnerable people (O'Neil, <i>Weapons of Math Destruction</i>).</li>
-              <li><b>A human contact.</b> Every plan ends with a real person, because learning depends on human relationships (bell hooks).</li>
-              <li><b>Questioning AI.</b> The AI Check asks students to question information instead of just receiving it (Freire), because AI can sound confident while being wrong (Bergstrom and West).</li>
-            </ul>
-            <h3>What it can't do</h3>
-            <p>Plugged In doesn't supply equipment or fix school funding. Schools and community partners still have to provide the hotspots and devices. The app also needs a device to run, so it's meant for school computers and libraries.</p>
-            <h3>Who this might leave out</h3>
-            <ul>
-              <li>Students with disabilities may need supports this prototype doesn't ask about yet, like screen readers or assistive devices.</li>
-              <li>English learners and their families may need information in their home language.</li>
-              <li>Students with no device at all, even at school, can't use an app, so they still need a person to reach them first.</li>
-              <li>Some schools don't have enough counselors to follow up with every student who shares their plan.</li>
-              <li>Our survey only reached 9 college students, so students who never made it to college aren't represented.</li>
+              <li>Students with disabilities who may need assistive technology or screen reader support</li>
+              <li>English learners and families who need information in their home language</li>
+              <li>Students with no access to any device, even at school, who need a person to reach them first</li>
+              <li>Schools without enough counselors to follow up with every student</li>
+              <li>Students who did not go to college, since our survey only reached college students</li>
             </ul>
             <h3>What changed after field testing</h3>
+            <p>After testing our paper prototype with another team and reviewing our survey results, we made several changes:</p>
             <ul>
-              <li><b>Counselor sharing.</b> A partner team asked who follows up if nothing is saved. Students can now choose to share their plan with a counselor. Private is still the default.</li>
-              <li><b>Borrowing rules.</b> A new screen explains damage and loss rules before students borrow anything.</li>
-              <li><b>A longer AI lesson.</b> Students now also practice spotting AI-written text and deciding when not to use AI, not just catching a wrong fact.</li>
+              <li>Students can now choose to share their plan with a counselor, although keeping it private is still the default.</li>
+              <li>A new screen explains the borrowing rules before students borrow anything, including that school devices are often monitored.</li>
+              <li>The AI lesson now has three rounds that cover made-up sources, AI-written text, and when not to use AI.</li>
             </ul>
-            <h3>Credits</h3>
-            <p>Brandon &amp; Sid. TLPL 267, University of Maryland, Fall 2026. Built with help from Claude (AI) for coding. The research, design decisions, and arguments are our own.</p>
+            <h3 id="built" tabindex="-1">How we built this</h3>
+            <p>We designed the framework and built the first prototype in HTML based on our initial paper design, and we then used Claude Code to help finalize the design and add interactive features. All of the design decisions and content are ours.</p>
+            <p>Brandon &amp; Sid, TLPL 267, University of Maryland, Fall 2026</p>
           </div>
         </div>
       </div>
@@ -657,19 +700,19 @@ function icon(name, size) {
 }
 
 var SUPPORTS = {
-  device:  { name: 'Device loan', icon: 'device',
+  device:  { name: 'Device loan', short: 'Device loan', icon: 'device',
              reason: 'Writing and research are hard on a phone screen.',
              step: 'Ask the school media center for a Chromebook you can take home.' },
-  hotspot: { name: 'Mobile hotspot', icon: 'wifi',
+  hotspot: { name: 'Mobile hotspot', short: 'Hotspot', icon: 'wifi',
              reason: 'You need internet at home to finish assignments.',
              step: 'Pick up a hotspot at the school media center. You can borrow it through the end of the school year.' },
-  offline: { name: 'Offline resource pack', icon: 'download',
+  offline: { name: 'Offline resource pack', short: 'Offline pack', icon: 'download',
              reason: 'Download lessons at school so you can work without Wi-Fi.',
              step: "Before you leave school, download this week's lessons so you can work without Wi-Fi." },
-  standby: { name: 'Hotspot on standby', icon: 'shield',
+  standby: { name: 'Hotspot on standby', short: 'Standby hotspot', icon: 'shield',
              reason: 'A backup in case your Wi-Fi drops before a deadline.',
              step: 'If your Wi-Fi drops before a deadline, ask the media center for a backup hotspot.' },
-  ai:      { name: 'AI lesson', icon: 'search',
+  ai:      { name: 'AI lesson', short: 'AI lesson', icon: 'search',
              reason: 'Learn how to use AI and check its answers.',
              step: 'Your 3-round AI lesson starts in two screens.',
              stepNext: 'Your 3-round AI lesson starts on the next screen.',
@@ -678,7 +721,7 @@ var SUPPORTS = {
 
 // The 3-step AI Check: shown after Round 3, on the plan, in the printout and the text file.
 var AI_STEPS = [
-  'Is it accurate? Check a second source.',
+  'Is it accurate? Check the source yourself, and watch for made-up sources and exact numbers with no source.',
   'Does it sound like a real person? Look for the clues.',
   'Should I be using AI for this at all?'
 ];
@@ -744,7 +787,8 @@ function freshState() {
   return {
     persona: null, name: null,
     answers: { computer: null, internet: null, aiTaught: null, aiCheck: null, library: null },
-    ai1Solved: false, ai1Tried: {}, ai2Solved: false, ai2Tried: false,
+    ai1Sel: {}, ai1Checked: false, ai1Solved: false, // Round 1: selected sentences, checked?, all correct?
+    ai2Solved: false, ai2Tried: false,
     ai3: { i: 0, picks: [] }, // Round 3: current situation and the student's picks
     shared: null
   };
@@ -823,14 +867,54 @@ function renderSupport() {
   }).join('');
 }
 
-function renderAi1() {
-  $all('[data-ai1]').forEach(function (b) {
-    var k = b.getAttribute('data-ai1');
-    var found = state.ai1Solved && k === 'c';
-    b.classList.toggle('found', found);
-    b.classList.toggle('tried', !!state.ai1Tried[k] && !found);
-    $('.mark', b).textContent = found ? 'Mistake' : '';
+// Round 1 answer key. bad = a sentence the student should NOT trust without checking.
+// Sentence B's citation (Hartwell and Okafor, 2021) is invented on purpose for this activity.
+var AI1 = {
+  a: { bad: false, mark: 'Reasonable', note: 'Reasonable, but still worth checking with a real source.' },
+  b: { bad: true, mark: 'Made-up source', note: 'Made-up source. AI can invent sources with real-sounding authors, journals, and page numbers. We made this one up for this activity, so search for any source yourself before you cite it.' },
+  c: { bad: true, mark: 'Exact number, no source', note: 'Suspiciously exact number. A precise statistic with no source is a red flag.' },
+  d: { bad: false, mark: 'Reasonable', note: 'Reasonable, but still worth checking with a real source.' },
+  e: { bad: true, mark: 'Overconfident', note: 'Overconfident conclusion. The research shows a link, not a guarantee.' }
+};
+function ai1Result() {
+  var r = { caught: 0, missed: [], over: [] };
+  Object.keys(AI1).forEach(function (k) {
+    var sel = !!state.ai1Sel[k];
+    if (AI1[k].bad && sel) r.caught++;
+    if (AI1[k].bad && !sel) r.missed.push(k.toUpperCase());
+    if (!AI1[k].bad && sel) r.over.push(k.toUpperCase());
   });
+  r.all = !r.missed.length && !r.over.length;
+  return r;
+}
+function listLetters(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]; }
+function ai1Message(r) {
+  if (r.all) return 'You caught all three. Most people miss the fake source because it looks the most official.';
+  var msg = 'You caught ' + r.caught + ' of 3.';
+  if (r.missed.length) msg += ' Missed: ' + listLetters(r.missed) + '.';
+  if (r.over.length) msg += ' Reasonable, so OK to keep: ' + listLetters(r.over) + '.';
+  return msg + ' AI mistakes often hide in the parts that sound the most official. Try again.';
+}
+function renderAi1() {
+  var checked = state.ai1Checked, any = false;
+  $all('[data-ai1]').forEach(function (b) {
+    var k = b.getAttribute('data-ai1'), info = AI1[k], sel = !!state.ai1Sel[k];
+    if (sel) any = true;
+    b.setAttribute('aria-pressed', String(sel));
+    if (checked) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+    b.classList.toggle('caught', checked && info.bad && sel);
+    b.classList.toggle('missed', checked && info.bad && !sel);
+    b.classList.toggle('overpick', checked && !info.bad && sel);
+    var mark = '';
+    if (checked) mark = info.bad ? (sel ? 'Caught: ' : 'Missed: ') + info.mark : (sel ? 'OK to keep' : '');
+    $('.mark', b).textContent = mark;
+    var note = $('.note', b);
+    note.hidden = !checked;
+    note.textContent = checked ? info.note : '';
+  });
+  $('#ai1Check').disabled = !any;
+  $('#ai1Check').hidden = checked;
+  $('#ai1Retry').hidden = !checked || state.ai1Solved;
   $('#ai1Next').disabled = !state.ai1Solved; $('#ai1Hint').hidden = state.ai1Solved;
 }
 
@@ -902,6 +986,20 @@ function renderPlan() {
     AI_STEPS.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol></div></li>');
   $('#planList').innerHTML = items.join('');
   renderPrintPlan();
+  renderCompare();
+}
+
+// Compare card: each persona's plan, computed live from recommend() (never hardcoded).
+function renderCompare() {
+  $('#compareList').innerHTML = PERSONA_ORDER.map(function (k) {
+    var ids = recommend(PERSONAS[k].answers);
+    if (!ids.length) ids = ['ai'];
+    var cur = state.persona === k;
+    return '<li' + (cur ? ' class="current"' : '') + '><span class="avatar av-' + k + '" aria-hidden="true">' +
+      PERSONAS[k].name.charAt(0) + '</span><span><b>' + PERSONAS[k].name + ':</b> ' +
+      ids.map(function (id) { return SUPPORTS[id].short; }).join(', ') +
+      (cur ? '<span class="now">This run</span>' : '') + '</span></li>';
+  }).join('');
 }
 
 /* ---------------- Save your plan (print or text file) ----------------
@@ -1037,19 +1135,31 @@ document.addEventListener('click', function (e) {
   }
 
   if (b.hasAttribute('data-ai1')) {
-    if (state.ai1Solved) return;
+    if (state.ai1Checked) return; // locked until "Try again"
     var k1 = b.getAttribute('data-ai1');
-    if (k1 === 'c') {
-      state.ai1Solved = true;
-      renderAi1();
-      celebrate(b);
-      setFeedback($('#ai1Fb'), "You found it! George Washington didn't sign the Declaration. He was leading the army at the time. AI can sound confident even when it's wrong.", 'ok');
-    } else {
-      state.ai1Tried[k1] = true;
-      renderAi1();
-      shake(b);
-      setFeedback($('#ai1Fb'), "That one's actually correct. Try again.", 'no');
-    }
+    state.ai1Sel[k1] = !state.ai1Sel[k1];
+    renderAi1();
+    return;
+  }
+
+  if (b.id === 'ai1Check') {
+    if (b.disabled) return;
+    var r1 = ai1Result();
+    state.ai1Checked = true;
+    state.ai1Solved = r1.all;
+    renderAi1();
+    setFeedback($('#ai1Fb'), ai1Message(r1), r1.all ? 'ok' : 'no');
+    if (r1.all) { celebrate($('#ai1Fb')); $('#ai1Next').focus(); }
+    else $('#ai1Retry').focus();
+    return;
+  }
+
+  if (b.id === 'ai1Retry') {
+    state.ai1Sel = {}; state.ai1Checked = false;
+    renderAi1();
+    var fb1 = $('#ai1Fb'); fb1.className = 'fb'; fb1.textContent = '';
+    $('[data-ai1="a"]').focus();
+    announce('Selections cleared. Try again.');
     return;
   }
 
@@ -1111,6 +1221,7 @@ document.addEventListener('click', function (e) {
   if (b.id === 'infoBtn') return openAbout();
   if (b.id === 'aboutClose') return closeAbout(true);
   if (b.id === 'privacyBtn') return openSheet('privacy');
+  if (b.id === 'howBtn') return openSheet('about', '#built');
   if (b.id === 'privacyClose') return closeSheet('privacy', true);
   if (b.id === 'idleStay') return closeIdle();
 });
@@ -1152,18 +1263,26 @@ function setBackgroundInert(on) {
 // Bottom sheets: "About this project" (i button) and "Your privacy" (Welcome screen).
 // Each entry: the opener button that gets focus back on close.
 var SHEETS = { about: '#infoBtn', privacy: '#privacyBtn' };
-function openSheet(id) {
+var sheetOpener = null; // the button that opened the sheet gets focus back on close
+// scrollSel (optional): open scrolled to that heading and focus it ("How we built this" button -> its section).
+function openSheet(id, scrollSel) {
+  var opener = document.activeElement;
   closeAllSheets(false);
+  sheetOpener = opener && opener.tagName === 'BUTTON' ? opener : null;
   $('#' + id).hidden = false;
   setBackgroundInert(true);
-  $('#' + id + 'Close').focus();
-  $('.panel-body', $('#' + id)).scrollTop = 0;
+  var body = $('.panel-body', $('#' + id));
+  body.scrollTop = 0;
+  if (scrollSel) { var t = $(scrollSel); body.scrollTop = t.offsetTop - 8; t.focus(); }
+  else $('#' + id + 'Close').focus();
 }
 function closeSheet(id, restore) {
   if ($('#' + id).hidden) return;
   $('#' + id).hidden = true;
   setBackgroundInert(false);
-  if (restore && $(SHEETS[id])) $(SHEETS[id]).focus();
+  if (!restore) return;
+  var back = sheetOpener && document.body.contains(sheetOpener) && sheetOpener.offsetParent ? sheetOpener : $(SHEETS[id]);
+  if (back) back.focus();
 }
 function openSheetId() {
   for (var id in SHEETS) if (!$('#' + id).hidden) return id;
